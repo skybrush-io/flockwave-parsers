@@ -1,5 +1,5 @@
-from typing import Callable, TypeVar
-
+from collections.abc import Callable
+from typing import TypeVar
 
 __all__ = ("Encoder", "Wrapper", "T")
 

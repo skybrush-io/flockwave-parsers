@@ -56,7 +56,7 @@ def _adapt_builtin_encoder(encoder: JSONEncoder) -> Encoder[Any]:
 def _adapt_orjson_encoder(
     option: int | None = None,
 ) -> Encoder[Any]:
-    from orjson import dumps, OPT_PASSTHROUGH_DATACLASS, OPT_SORT_KEYS
+    from orjson import OPT_PASSTHROUGH_DATACLASS, OPT_SORT_KEYS, dumps
 
     if option is None:
         option = OPT_PASSTHROUGH_DATACLASS | OPT_SORT_KEYS

@@ -1,7 +1,7 @@
-from flockwave.parsers.rpc import create_rpc_parser
+import pytest
 from tinyrpc.protocols.jsonrpc import JSONRPCProtocol
 
-import pytest
+from flockwave.parsers.rpc import create_rpc_parser
 
 
 def requests_equal(req1, req2):

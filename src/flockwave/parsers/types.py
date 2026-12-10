@@ -1,5 +1,5 @@
-from typing import Callable, Generator, Iterable, TypeVar
-
+from collections.abc import Callable, Generator, Iterable
+from typing import TypeVar
 
 __all__ = ("Parser", "ParserGenerator", "Splitter", "T")
 

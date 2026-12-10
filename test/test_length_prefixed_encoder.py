@@ -1,6 +1,6 @@
-from flockwave.encoders import create_length_prefixed_encoder
-
 import pytest
+
+from flockwave.encoders import create_length_prefixed_encoder
 
 
 @pytest.mark.parametrize(("data", "expected"), [(b"foobar", b"\x06foobar")])

@@ -1,7 +1,8 @@
 """JSON object parser."""
 
+from collections.abc import Callable
 from json import JSONDecoder
-from typing import Any, Callable, Literal
+from typing import Any, Literal
 from warnings import warn
 
 from .factories import create_parser

@@ -1,6 +1,6 @@
-from flockwave.encoders import create_line_encoder
-
 import pytest
+
+from flockwave.encoders import create_line_encoder
 
 
 @pytest.mark.parametrize(

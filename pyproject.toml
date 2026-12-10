@@ -7,34 +7,20 @@ license = "MIT"
 requires-python = ">=3.10"
 
 [project.optional-dependencies]
-rpc = [
-    "tinyrpc>=1.0.4"
+rpc = ["tinyrpc>=1.0.4"]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.1.1",
+  "coverage[toml]>=7.1",
+  "pytest-cov>=6.1.1",
+  "orjson>=3.10.18",
+  "ty>=1.4.0",
 ]
 
-[tool.poetry]
-packages = [
-    { include = "flockwave", from = "src" }
-]
-
-[[tool.poetry.source]]
-name = "PyPI"
-priority = "primary"
-
-[[tool.poetry.source]]
-name = "collmot"
-url = "https://pypi.collmot.com/simple/"
-priority = "explicit"
-
-[[tool.poetry.source]]
-name = "fury"
-url = "https://pypi.fury.io/skybrush/"
-priority = "supplemental"
-
-[tool.poetry.group.dev.dependencies]
-pytest = "^8.1.1"
-coverage = {extras = ["toml"], version = "^7.1"}
-pytest-cov = "^6.1.1"
-orjson = "^3.10.18"
+[tool.uv.build-backend]
+module-name = "flockwave"
+namespace = true
 
 [tool.coverage.paths]
 source = ["src"]
@@ -48,8 +34,8 @@ show_missing = true
 
 [tool.ruff]
 lint.ignore = ["B905", "C901", "E402", "E501"]
-lint.select = ["B", "C", "E", "F", "W"]
+lint.select = ["B", "C", "E", "F", "I", "W"]
 
 [build-system]
-requires = ["poetry-core>=1.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

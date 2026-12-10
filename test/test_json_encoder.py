@@ -1,9 +1,10 @@
+import datetime
 from dataclasses import dataclass
 from json import JSONEncoder
-from flockwave.encoders.json import create_json_encoder, object_to_jsonable
 
-import datetime
 import pytest
+
+from flockwave.encoders.json import create_json_encoder, object_to_jsonable
 
 
 class CustomObject:

@@ -4,8 +4,8 @@ Flockwave application suite.
 
 from typing import overload
 
+from .types import Encoder, T, Wrapper
 from .wrappers import append_separator, prefix_with_length
-from .types import Encoder, Wrapper, T
 
 __all__ = ("create_encoder", "create_length_prefixed_encoder", "create_line_encoder")
 

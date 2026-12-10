@@ -1,6 +1,6 @@
-from flockwave.parsers import create_length_prefixed_parser, ParseError
-
 import pytest
+
+from flockwave.parsers import ParseError, create_length_prefixed_parser
 
 
 @pytest.mark.parametrize(

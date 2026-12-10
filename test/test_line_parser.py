@@ -1,6 +1,6 @@
-from flockwave.parsers import create_line_parser
-
 import pytest
+
+from flockwave.parsers import create_line_parser
 
 
 @pytest.mark.parametrize(

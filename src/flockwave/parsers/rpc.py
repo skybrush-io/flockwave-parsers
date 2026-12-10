@@ -13,7 +13,6 @@ from .factories import create_parser
 from .splitters import split_using_length_prefix
 from .types import Parser
 
-
 RPCMessage = Union[RPCRequest, RPCResponse]
 
 

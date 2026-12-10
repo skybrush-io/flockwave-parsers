@@ -6,7 +6,6 @@ from functools import lru_cache
 from struct import Struct
 
 from ..parsers.splitters import _propose_header_length, _validate_endianness
-
 from .errors import EncodingError
 from .types import Wrapper
 

@@ -1,7 +1,7 @@
-from flockwave.encoders.rpc import create_rpc_encoder
+import pytest
 from tinyrpc.protocols.jsonrpc import JSONRPCProtocol
 
-import pytest
+from flockwave.encoders.rpc import create_rpc_encoder
 
 
 @pytest.mark.parametrize(

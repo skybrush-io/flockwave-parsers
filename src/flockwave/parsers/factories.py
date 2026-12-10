@@ -2,7 +2,8 @@
 Flockwave application suite.
 """
 
-from typing import Callable, overload
+from collections.abc import Callable
+from typing import overload
 
 from .filters import reject_shorter_than
 from .splitters import dummy_splitter, split_lines, split_using_length_prefix

@@ -1,10 +1,10 @@
 """RPC protocol encoder."""
 
-from .factories import create_encoder
-from .wrappers import prefix_with_length
-from .types import Encoder, Wrapper
-
 from typing import Union
+
+from .factories import create_encoder
+from .types import Encoder, Wrapper
+from .wrappers import prefix_with_length
 
 try:
     from tinyrpc.protocols import RPCProtocol, RPCRequest, RPCResponse

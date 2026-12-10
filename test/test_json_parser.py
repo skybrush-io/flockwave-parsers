@@ -1,6 +1,6 @@
-from flockwave.parsers.json import create_json_parser
-
 import pytest
+
+from flockwave.parsers.json import create_json_parser
 
 
 @pytest.mark.parametrize(
