@@ -18,6 +18,11 @@ dev = [
   "ty>=1.4.0",
 ]
 
+[[tool.uv.index]]
+name = "fury"
+url = "https://pypi.fury.io/skybrush/"
+publish-url = "https://pypi.fury.io/skybrush/"
+
 [tool.uv.build-backend]
 module-name = "flockwave"
 namespace = true
