@@ -31,9 +31,11 @@ class CustomDataclass:
     ],
 )
 def test_json_encoding_orjson(message, expected):
-    import orjson  # to ensure that orjson is available
+    import meteorjson  # to ensure that meteorjson is available
 
-    assert orjson is not None, "orjson should be installed in the test environment"
+    assert meteorjson is not None, (
+        "meteorjson should be installed in the test environment"
+    )
     encoder = create_json_encoder()
     observed = encoder(message)
     assert expected == observed

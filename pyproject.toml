@@ -14,7 +14,7 @@ dev = [
   "pytest>=8.1.1",
   "coverage[toml]>=7.1",
   "pytest-cov>=6.1.1",
-  "orjson>=3.10.18",
+  "meteorjson>=3.13.0",
   "ty>=1.4.0",
 ]
 

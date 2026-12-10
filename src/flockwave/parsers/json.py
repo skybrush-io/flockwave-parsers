@@ -20,7 +20,9 @@ def _adapt_builtin_decoder(decoder: JSONDecoder) -> Parser[Any]:
 
 
 def _adapt_orjson_decoder() -> Parser[Any]:
-    from orjson import loads
+    # Temporarily uses meteorjson, a drop-in fork of orjson, while orjson has
+    # unpatched security vulnerabilities. Switch back to orjson once they are fixed.
+    from meteorjson import loads
 
     return loads
 

@@ -56,7 +56,9 @@ def _adapt_builtin_encoder(encoder: JSONEncoder) -> Encoder[Any]:
 def _adapt_orjson_encoder(
     option: int | None = None,
 ) -> Encoder[Any]:
-    from orjson import OPT_PASSTHROUGH_DATACLASS, OPT_SORT_KEYS, dumps
+    # Temporarily uses meteorjson, a drop-in fork of orjson, while orjson has
+    # unpatched security vulnerabilities. Switch back to orjson once they are fixed.
+    from meteorjson import OPT_PASSTHROUGH_DATACLASS, OPT_SORT_KEYS, dumps
 
     if option is None:
         option = OPT_PASSTHROUGH_DATACLASS | OPT_SORT_KEYS
@@ -87,7 +89,7 @@ def create_json_encoder(
             encode and returns a `bytes` object. The latter is useful if you
             want to integrate a high-performance JSON library such as `orjson`.
             If not specified, the function attempts to create the most efficient
-            implementation based on `orjson` if it is installed, falling back to
+            implementation based on `meteorjson` if it is installed, falling back to
             a default `JSONEncoder` instance from the built-in `json` module.
             It also ensures that no newline characters are used in any of the
             encoded messages.

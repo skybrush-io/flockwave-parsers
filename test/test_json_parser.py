@@ -13,9 +13,11 @@ from flockwave.parsers.json import create_json_parser
     ],
 )
 def test_json_parser_orjson(data, expected):
-    import orjson  # to ensure that orjson is available
+    import meteorjson  # to ensure that meteorjson is available
 
-    assert orjson is not None, "orjson should be installed in the test environment"
+    assert meteorjson is not None, (
+        "meteorjson should be installed in the test environment"
+    )
 
     parser = create_json_parser()
 
