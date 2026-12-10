@@ -1,18 +1,22 @@
 """RPC protocol encoder."""
 
-from typing import Union
-
 from .factories import create_encoder
 from .types import Encoder, Wrapper
 from .wrappers import prefix_with_length
 
 try:
-    from tinyrpc.protocols import RPCProtocol, RPCRequest, RPCResponse
+    from tinyrpc.protocols import (
+        RPCBatchRequest,
+        RPCBatchResponse,
+        RPCProtocol,
+        RPCRequest,
+        RPCResponse,
+    )
 except ImportError:
     raise ImportError("install 'tinyrpc' to use RPC-related encoders") from None
 
 
-RPCMessage = Union[RPCRequest, RPCResponse]
+RPCMessage = RPCRequest | RPCResponse | RPCBatchRequest | RPCBatchResponse
 
 
 def _encode_rpc_message(message: RPCMessage) -> bytes:

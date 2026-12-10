@@ -2,18 +2,23 @@
 
 try:
     from tinyrpc import InvalidRequestError
-    from tinyrpc.protocols import RPCProtocol, RPCRequest, RPCResponse
+    from tinyrpc.protocols import (
+        RPCBatchRequest,
+        RPCBatchResponse,
+        RPCProtocol,
+        RPCRequest,
+        RPCResponse,
+    )
 except ImportError:
     raise ImportError("install 'tinyrpc' to use RPC-related parsers") from None
 
 from functools import partial
-from typing import Union
 
 from .factories import create_parser
 from .splitters import split_using_length_prefix
 from .types import Parser
 
-RPCMessage = Union[RPCRequest, RPCResponse]
+RPCMessage = RPCRequest | RPCResponse | RPCBatchRequest | RPCBatchResponse
 
 
 def _parse_rpc_message(protocol: RPCProtocol, data: bytes) -> RPCMessage:

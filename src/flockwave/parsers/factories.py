@@ -2,8 +2,8 @@
 Flockwave application suite.
 """
 
-from collections.abc import Callable
-from typing import overload
+from collections.abc import Callable, Generator
+from typing import Any, overload
 
 from .filters import reject_shorter_than
 from .splitters import dummy_splitter, split_lines, split_using_length_prefix
@@ -41,12 +41,12 @@ def create_parser_generator(
 
 def create_parser_generator(
     *,
-    decoder: Callable[[bytes], T] | None = None,
+    decoder: Callable[[bytes], Any] | None = None,
     splitter: Splitter | Callable[[], Splitter] | None = None,
     pre_filter: Filter[bytes] | None = None,
-    post_filter: Filter[T] | None = None,
-    filter: Filter[T] | None = None,
-) -> ParserGenerator[T]:
+    post_filter: Filter[Any] | None = None,
+    filter: Filter[Any] | None = None,
+) -> ParserGenerator[Any]:
     """Creates a parser generator from a splitter and a decoder function
     and several optional filters.
 
@@ -75,14 +75,15 @@ def create_parser_generator(
 
     post_filter = post_filter or filter
 
+    splitter_gen: Splitter
     if splitter is None:
         splitter_gen = dummy_splitter()
-    elif callable(splitter):
+    elif isinstance(splitter, Generator):
+        splitter_gen = splitter
+    else:
         # Syntactic sugar: allow the user to pass in a function that returns
         # a generator when called with no arguments
         splitter_gen = splitter()
-    else:
-        splitter_gen = splitter
 
     next(splitter_gen)  # prime the generator
     data = yield ()
@@ -96,7 +97,7 @@ def create_parser_generator(
 
             message = decoder(chunk) if decoder else chunk
 
-            if post_filter and not post_filter(message):  # type: ignore
+            if post_filter and not post_filter(message):
                 continue
 
             messages.append(message)
@@ -117,7 +118,7 @@ def create_parser(gen: ParserGenerator[T] | None = None, **kwds) -> Parser[T]:
     keyword arguments.
     """
     if gen is None:
-        gen = create_parser_generator(**kwds)  # type: ignore
+        gen = create_parser_generator(**kwds)
     elif kwds:
         raise ValueError(
             "no keyword arguments should be specified if you supply a generator directly"

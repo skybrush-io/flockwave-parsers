@@ -26,6 +26,9 @@ jobs:
       - name: Run tests
         run: uv run pytest --cov=src --cov-report=xml -vv
 
+      - name: Run type checker
+        run: uv run ty check
+
       - name: Upload coverage
         uses: codecov/codecov-action@v4
         with:

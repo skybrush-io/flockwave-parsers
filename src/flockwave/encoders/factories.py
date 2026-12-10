@@ -2,7 +2,7 @@
 Flockwave application suite.
 """
 
-from typing import overload
+from typing import Any, overload
 
 from .types import Encoder, T, Wrapper
 from .wrappers import append_separator, prefix_with_length
@@ -27,8 +27,8 @@ def create_encoder(
 
 
 def create_encoder(
-    encoder: Encoder[T] | None = None, wrapper: Wrapper | None = None
-) -> Encoder[T]:
+    encoder: Encoder[Any] | None = None, wrapper: Wrapper | None = None
+) -> Encoder[Any]:
     """Creates an encoder function from an encoder and a wrapper function.
 
     The encoder function is responsible for turning a single message into its
@@ -50,9 +50,9 @@ def create_encoder(
         else:
             return encoder
     elif wrapper:
-        return wrapper  # type: ignore[return-value]
+        return wrapper
     else:
-        return _identity  # type: ignore[return-value]
+        return _identity
 
 
 def create_length_prefixed_encoder(
